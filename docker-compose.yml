@@ -1,0 +1,12 @@
+services:
+  object-detection-api:
+    build: .
+    container_name: object-detection-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./outputs:/app/outputs
+    gpus: all
+    restart: unless-stopped
+    env_file:
+      - .env
